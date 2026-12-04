@@ -1,7 +1,11 @@
 #pragma once
 
-#include <string>
+#include <string_view>
 #include <source_location>
+#include <string>
+
+#define TRPG_LOG(x) Logger::Log(x);
+#define TRPG_ERROR(x) Logger::Error(x);
 
 class Logger
 {

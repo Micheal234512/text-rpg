@@ -1,24 +1,35 @@
 #include "Game.h"
 #include <iostream>
+#include "Logger.h"
 
 bool Game::Init()
 {
+    try
+    {
+        m_pConsole = std::make_unique<Console>();
+    }
+    catch (const std::exception& e)
+    {
+        std::string error = e.what();
+        TRPG_ERROR(error);
+        return false;
+    }
+
     return true;
-}
+}    
 
 void Game::processInputs() 
 {
-    std::cout << "Process Inputs\n";
 }
 
 void Game::update()
 {
-    std::cout << "Update\n";
 }
 
 void Game::Draw() 
 {
-    std::cout << "Draw\n";
+    m_pConsole->write(10, 10, L"Hello World!", WHITE);
+    m_pConsole->Draw();
 }
 
 Game::Game()
